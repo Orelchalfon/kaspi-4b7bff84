@@ -1,4 +1,5 @@
-"""Renders the tutor avatar (idle + blink) as transparent WebP.
+"""Renders the tutor avatar's ball as transparent WebP. The eyes are drawn by
+components/tutor-avatar.tsx, so they can move.
 
 blender --background --factory-startup --python tools/tutor-avatar/render.py -- src/assets [size]
 """
@@ -36,7 +37,6 @@ def material(name, hex_color, roughness, emission=0.0):
 
 
 BLUE = material("Kasp blue", "0a6fe8", 0.42)
-EYE = material("Eye", "ffffff", 0.35, emission=0.35)
 
 
 def finish(obj, mat):
@@ -60,23 +60,6 @@ def sphere(depth):
     return finish(obj, BLUE)
 
 
-def pill(x, z, width, height):
-    """A capsule lying on the head's surface, facing the camera (-Y)."""
-    y = -HEAD_DEPTH * math.sqrt(1 - (x**2 + z**2) / RADIUS**2)
-    thickness = min(width, height)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=33, radius=thickness / 2)
-    obj = bpy.context.object
-    for vertex in obj.data.vertices:  # pull the sphere's halves apart, then flatten it
-        for axis, length in ((0, width), (2, height)):
-            if abs(vertex.co[axis]) > 1e-5:
-                vertex.co[axis] += math.copysign((length - thickness) / 2, vertex.co[axis])
-        vertex.co.y *= 0.35
-    obj.location = (x, y, z)
-    normal = Vector((x / RADIUS**2, y / HEAD_DEPTH**2, z / RADIUS**2))
-    obj.rotation_euler = normal.to_track_quat("-Y", "Z").to_euler()
-    return finish(obj, EYE)
-
-
 # The Kasp mark's idea in 3D: a face held inside a pocket with a U-shaped rim.
 sphere(HEAD_DEPTH)
 pocket = sphere(RADIUS)
@@ -89,12 +72,6 @@ cut = pocket.modifiers.new("Rim", "BOOLEAN")
 cut.operation, cut.object, cut.solver = "DIFFERENCE", cutter, "EXACT"
 rim = pocket.modifiers.new("Soft rim", "BEVEL")
 rim.width, rim.segments, rim.limit_method = 0.02, 6, "ANGLE"
-
-EYES = {
-    "idle": [pill(x, 0.16, 0.15, 0.36) for x in (-0.21, 0.21)],
-    "blink": [pill(x, 0.13, 0.2, 0.055) for x in (-0.21, 0.21)],
-}
-
 
 def area_light(location, energy, light_size, hex_color="ffffff"):
     light = bpy.data.lights.new("Light", "AREA")
@@ -134,9 +111,5 @@ scene.render.image_settings.file_format = "WEBP"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.image_settings.quality = 82
 
-for frame in EYES:
-    for name, eyes in EYES.items():
-        for eye in eyes:
-            eye.hide_render = name != frame
-    scene.render.filepath = os.path.join(out_dir, f"tutor-{frame}.webp")
-    bpy.ops.render.render(write_still=True)
+scene.render.filepath = os.path.join(out_dir, "tutor-ball.webp")
+bpy.ops.render.render(write_still=True)
