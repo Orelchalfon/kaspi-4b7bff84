@@ -530,6 +530,45 @@ export type Database = {
           },
         ];
       };
+      tutor_usage: {
+        Row: {
+          child_id: string | null;
+          conversation_id: string;
+          created_at: string;
+          household_id: string;
+          used_seconds: number | null;
+        };
+        Insert: {
+          child_id?: string | null;
+          conversation_id: string;
+          created_at?: string;
+          household_id: string;
+          used_seconds?: number | null;
+        };
+        Update: {
+          child_id?: string | null;
+          conversation_id?: string;
+          created_at?: string;
+          household_id?: string;
+          used_seconds?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tutor_usage_child_id_fkey";
+            columns: ["child_id"];
+            isOneToOne: false;
+            referencedRelation: "child_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tutor_usage_household_id_fkey";
+            columns: ["household_id"];
+            isOneToOne: false;
+            referencedRelation: "households";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       tutors: {
         Row: {
           active: boolean;
@@ -650,6 +689,10 @@ export type Database = {
       };
       reject_gift: { Args: { _gift_id: string }; Returns: Json };
       run_goal_auto_deposits: { Args: never; Returns: number };
+      reserve_tutor_call: {
+        Args: { _child: string; _conversation: string; _household: string };
+        Returns: boolean;
+      };
       set_child_avatar: {
         Args: { _avatar: string; _child_id: string };
         Returns: Json;

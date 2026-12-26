@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { buildTutorOverrides, type TutorConfig } from "@/lib/tutors";
+import { reserveTutorCall } from "@/server/tutor-quota.server";
 
 const InputSchema = z.object({
   tutorId: z.string().uuid(),
@@ -44,7 +45,7 @@ export const mintTutorConversationToken = createServerFn({ method: "POST" })
     // - a parent names the child, and RLS on `child_profiles` scopes it to their household.
     // RLS on `tutors` already scopes it to the caller's household.
     const [roleResult, tutorResult, ownProfileResult, namedChildResult] = await Promise.all([
-      supabase.from("user_roles").select("role").eq("user_id", userId).maybeSingle(),
+      supabase.from("user_roles").select("role, household_id").eq("user_id", userId).maybeSingle(),
       supabase
         .from("tutors")
         .select("id, name, subject, topic, personality, voice_id, language, active")
@@ -103,7 +104,12 @@ export const mintTutorConversationToken = createServerFn({ method: "POST" })
     if (!res.ok) {
       throw new Error(`Failed to mint ElevenLabs conversation token: ${res.status}`);
     }
-    const body = (await res.json()) as { token: string };
+    const body = (await res.json()) as { token: string; conversation_id: string };
+
+    // The token is only handed out once the household has minutes reserved for it.
+    if (!(await reserveTutorCall(apiKey, roleRow.household_id, childId, body.conversation_id))) {
+      throw new Error("quota_exceeded");
+    }
 
     return { conversationToken: body.token, overrides, childId, tutorId: tutor.id };
   });

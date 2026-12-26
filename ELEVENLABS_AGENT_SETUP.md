@@ -93,6 +93,6 @@ The app side already prefetches the WebRTC token and connects in one round-trip;
 | Speculative turn           | on                         | Keep on.                                                                                                                                                      |
 | Conversation → File input  | enabled                    | Turn off — the tutor never receives files.                                                                                                                    |
 
-The per-tutor first message (`buildTutorFirstMessage` in `src/lib/tutors.ts`) is spoken before the child can talk, so keep it to one short sentence.
+The first message (`buildTutorFirstMessage` in `src/lib/tutors.ts`; it reads the subject aloud, never the topic) is spoken before the child can talk, so keep it to one short sentence.
 
 To measure, open DevTools on a tutor session: the console logs `[tutor session] connected Nms after click` and `first agent message Nms after click`.
