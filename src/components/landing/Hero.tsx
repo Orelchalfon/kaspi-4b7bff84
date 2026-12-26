@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { CoinMark } from "./CoinMark";
-import { ctaInteractions, deviceFrameReveal, easeOutSoft } from "./motion/variants";
+import { ctaInteractions, easeOutSoft } from "./motion/variants";
 import { Signed } from "./Signed";
 import { useCountUp } from "./use-count-up";
 
@@ -78,7 +78,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden pt-28 pb-12 md:pt-36 md:pb-16"
+      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20"
     >
       <CyanWash />
 
@@ -104,7 +104,7 @@ export function Hero() {
                 to="/signup"
                 className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                התחל בחינם
+                מתחילים בחינם
               </Link>
             </m.div>
             <a
@@ -125,14 +125,9 @@ export function Hero() {
           </p>
         </div>
 
-        <m.div
-          variants={deviceFrameReveal}
-          initial="hidden"
-          animate="visible"
-          className="relative mx-auto w-full max-w-md md:max-w-none"
-        >
+        <div className="relative mx-auto w-full max-w-md md:max-w-none">
           <HeroDevice />
-        </m.div>
+        </div>
       </div>
     </section>
   );
@@ -160,7 +155,7 @@ function HeroDevice() {
       <DeviceFrame done={done} balance={balance} />
 
       {isStatic ? (
-        <div className="absolute -bottom-4 start-2 z-10 md:-bottom-6 md:start-[-2rem]">{toast}</div>
+        <div className="absolute -bottom-10 start-2 z-10 md:start-[-2rem]">{toast}</div>
       ) : (
         <AnimatePresence>
           {done ? (
@@ -170,7 +165,7 @@ function HeroDevice() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 220, damping: 22 }}
-              className="absolute -bottom-4 start-2 z-10 md:-bottom-6 md:start-[-2rem]"
+              className="absolute -bottom-10 start-2 z-10 md:start-[-2rem]"
             >
               {toast}
             </m.div>

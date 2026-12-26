@@ -1,7 +1,5 @@
-import { m } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 
-import { fadeUpItem, staggerContainer, viewportOnce } from "./motion/variants";
 import { TutorAvatarScene } from "./TutorAvatarScene";
 
 export function AiTutor() {
@@ -12,15 +10,9 @@ export function AiTutor() {
       className="relative scroll-mt-20 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <m.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer}
-          className="rounded-3xl border border-foreground/5 bg-card p-6 md:p-10"
-        >
+        <div className="rounded-3xl border border-foreground/5 bg-card p-6 md:p-10">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
-            <m.div variants={fadeUpItem}>
+            <div>
               <h2
                 id="ai-tutor-headline"
                 className="text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl"
@@ -50,13 +42,13 @@ export function AiTutor() {
                   <span>כל שיחה נשמרת כתמליל, וההורה יכול לעבור עליה בכל עת.</span>
                 </li>
               </ul>
-            </m.div>
+            </div>
 
-            <m.div variants={fadeUpItem} className="min-h-[320px] md:min-h-[380px]">
+            <div className="min-h-[320px] md:min-h-[380px]">
               <TutorAvatarScene />
-            </m.div>
+            </div>
           </div>
-        </m.div>
+        </div>
       </div>
     </section>
   );

@@ -1,13 +1,9 @@
-import { m } from "framer-motion";
-
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-import { fadeUp, viewportOnce } from "./motion/variants";
 
 const items = [
   {
@@ -16,7 +12,7 @@ const items = [
   },
   {
     q: 'מה אם הילד מסמן "סיימתי" אבל לא באמת סיים?',
-    a: "כל משימה צריכה אישור של ההורה לפני שהיא מזכה במטבעות. אפשר גם לדחות משימה ולבקש מהילד להשלים אותה שוב.",
+    a: "כל משימה צריכה אישור של ההורה לפני שהיא מזכה במטבעות. אפשר גם לדחות, ואז פותחים משימה חדשה כדי לנסות שוב.",
   },
   {
     q: "איך מגדירים את אחוז החיסכון?",
@@ -48,22 +44,16 @@ export function Faq() {
   return (
     <section aria-labelledby="faq-headline" className="relative py-20 md:py-28">
       <div className="mx-auto max-w-2xl px-5 md:px-8">
-        <m.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={fadeUp}>
+        <div>
           <h2
             id="faq-headline"
             className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
           >
             שאלות של הורים, תשובות ישירות.
           </h2>
-        </m.div>
+        </div>
 
-        <m.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeUp}
-          className="mt-10"
-        >
+        <div className="mt-10">
           <Accordion type="single" collapsible className="w-full">
             {items.map((item, i) => (
               <AccordionItem
@@ -82,7 +72,7 @@ export function Faq() {
               </AccordionItem>
             ))}
           </Accordion>
-        </m.div>
+        </div>
       </div>
     </section>
   );

@@ -121,7 +121,7 @@ export function LandingNav() {
             to="/signup"
             className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            התחל בחינם
+            מתחילים בחינם
           </Link>
 
           <button
@@ -179,7 +179,7 @@ export function LandingNav() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <Sparkles className="size-5 shrink-0" aria-hidden />
-                התחל בחינם
+                מתחילים בחינם
               </Link>
             </div>
           </m.div>
