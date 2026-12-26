@@ -34,7 +34,7 @@ const cells = [
 
 export function TrustStrip() {
   return (
-    <section aria-labelledby="trust-headline" className="relative py-10 md:py-14">
+    <section aria-labelledby="trust-headline" className="relative py-8 md:py-14">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <h2
           id="trust-headline"
@@ -49,7 +49,7 @@ export function TrustStrip() {
           {cells.map((cell) => {
             const Icon = cell.icon;
             return (
-              <li key={cell.title} className="bg-card p-5">
+              <li key={cell.title} className="bg-card p-4 sm:p-5">
                 <h3 className="flex items-center gap-2.5 text-base font-semibold text-foreground">
                   <Icon className="size-5 shrink-0 text-primary" />
                   {cell.title}

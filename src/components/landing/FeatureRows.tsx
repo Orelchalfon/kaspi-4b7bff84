@@ -6,8 +6,8 @@ import { Signed } from "./Signed";
 
 export function FeatureRows() {
   return (
-    <section className="py-16 md:py-24">
-      <div className="mx-auto flex max-w-6xl flex-col gap-20 px-5 md:gap-28 md:px-8">
+    <section className="py-12 md:py-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-14 px-5 md:gap-28 md:px-8">
         <Goals />
         <Quiz />
       </div>

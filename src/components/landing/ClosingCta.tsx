@@ -10,7 +10,7 @@ import { ctaInteractions } from "./motion/variants";
 export function ClosingCta() {
   return (
     <section aria-labelledby="closing-headline" className="relative overflow-hidden bg-background">
-      <div className="relative mx-auto max-w-3xl px-5 py-16 md:py-24">
+      <div className="relative mx-auto max-w-3xl px-5 py-10 md:py-24">
         <GradientBorderCard contentClassName="px-6 py-12 text-center md:px-12 md:py-16">
           <h2
             id="closing-headline"

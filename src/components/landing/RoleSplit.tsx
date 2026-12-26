@@ -6,7 +6,7 @@ import { CoinMark } from "./CoinMark";
 /** The same task at the same moment, seen from both sides. */
 export function RoleSplit() {
   return (
-    <section aria-labelledby="role-headline" className="bg-muted py-16 md:py-24">
+    <section aria-labelledby="role-headline" className="bg-muted py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
           <h2
@@ -20,7 +20,7 @@ export function RoleSplit() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-8">
+        <div className="mt-8 grid gap-8 md:mt-14 md:grid-cols-2 md:gap-8">
           <Role
             title="ההורה."
             body="רואה את כל הילדים, מאשר משימות בלחיצה, קובע את אחוז החיסכון ועוקב אחרי כל התנועות במשפחה."
@@ -61,7 +61,7 @@ function Role({ title, body, children }: { title: string; body: string; children
     <article className="flex flex-col">
       <h3 className="text-2xl font-semibold text-foreground">{title}</h3>
       <p className="mt-2 max-w-md text-base leading-relaxed text-muted-foreground">{body}</p>
-      <div className="mt-6 md:mt-auto md:pt-6">
+      <div className="mt-4 md:mt-auto md:pt-6">
         <div aria-hidden className="rounded-2xl border border-border bg-card p-5 shadow-sm md:p-6">
           {children}
         </div>

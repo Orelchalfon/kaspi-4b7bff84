@@ -42,7 +42,7 @@ const items = [
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-headline" className="relative py-20 md:py-28">
+    <section aria-labelledby="faq-headline" className="relative py-12 md:py-24">
       <div className="mx-auto max-w-2xl px-5 md:px-8">
         <div>
           <h2

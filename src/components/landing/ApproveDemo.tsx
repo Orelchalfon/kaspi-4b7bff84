@@ -76,9 +76,10 @@ export function ApproveDemo() {
   return (
     <div
       ref={stageRef}
+      id="savings"
       role="group"
       aria-label="הדגמה: אישור משימה וחלוקת התגמול"
-      className="rounded-3xl border border-border bg-card p-5 shadow-sm md:p-8"
+      className="scroll-mt-20 rounded-3xl border border-border bg-card p-5 shadow-sm md:p-8"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -105,7 +106,7 @@ export function ApproveDemo() {
         )}
       </div>
 
-      <div id="savings" className="mt-6 scroll-mt-28">
+      <div className="mt-6">
         <h3 className="text-lg font-semibold text-balance text-foreground">
           חיסכון אוטומטי, בלי לחשוב על זה.
         </h3>

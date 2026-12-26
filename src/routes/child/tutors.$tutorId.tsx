@@ -2,25 +2,21 @@ import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { OrbitalLoader } from "@/components/ui/orbital-loader";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Bot, Loader2, Mic, MicOff, PhoneOff, RotateCw } from "lucide-react";
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, Loader2, Mic, MicOff, PhoneOff, RotateCw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
+import { TutorAvatar } from "@/components/tutor-avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { type TutorPersonality } from "@/lib/tutors";
 import { cn } from "@/lib/utils";
-import { loadSpline, onIdle, prefersSaveData, TUTOR_AVATAR_SCENE } from "@/lib/tutor-avatar";
 import { mintTutorConversationToken } from "@/server/tutor-session";
-
-// Heavy WebGL dependency - split out of the main bundle, prefetched from the
-// tutors list (`prefetchTutorAvatar`) and mounted only while the page is idle.
-const Spline = lazy(loadSpline);
 
 // The SDK waits 3 s before connecting on Android by default (a Bluetooth audio-routing
 // workaround). 500 ms keeps a margin for that; raise it if Android + Bluetooth earbuds
@@ -30,33 +26,6 @@ const CONNECTION_DELAY = { default: 0, android: 500, ios: 0 };
 // Conversation tokens are short-lived and single-use; a prefetched one older than this
 // is discarded and a fresh one minted on click.
 const TOKEN_MAX_AGE_MS = 5 * 60 * 1000;
-
-// A blocked network request or unsupported WebGL context is a realistic
-// failure mode for a third-party CDN asset - fall back to the plain icon
-// rather than breaking the whole session UI.
-class SplineErrorBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  componentDidCatch(error: unknown) {
-    console.error("[tutor avatar] Spline scene failed to load", error);
-  }
-  render() {
-    return this.state.hasError ? this.props.fallback : this.props.children;
-  }
-}
-
-function AvatarFallback() {
-  return (
-    <div className="flex h-full w-full items-center justify-center">
-      <Bot className="h-12 w-12" aria-hidden />
-    </div>
-  );
-}
 
 export const Route = createFileRoute("/child/tutors/$tutorId")({
   component: ChildTutorSessionPage,
@@ -194,9 +163,6 @@ function TutorSession({
   // signal (`onAgentTyping`) rather than inferring it from message roles.
   const [isThinking, setIsThinking] = useState(false);
   const [micIssue, setMicIssue] = useState<MicIssue | null>(null);
-  // Whether the decorative 3D avatar may mount. Set only while idle, so its download and
-  // WebGL compile never overlap connecting or a live call (main-thread audio work).
-  const [avatarEnabled, setAvatarEnabled] = useState(false);
   const sessionIdRef = useRef<string | null>(null);
   const transcriptRef = useRef<TranscriptMessage[]>([]);
   const prefetchedTokenRef = useRef<PrefetchedToken | null>(null);
@@ -222,11 +188,6 @@ function TutorSession({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mintToken only closes over tutor.id
   }, [phase, accessToken, tutor.id]);
-
-  useEffect(() => {
-    if (phase !== "idle" || avatarEnabled || prefersSaveData()) return;
-    return onIdle(() => setAvatarEnabled(true));
-  }, [phase, avatarEnabled]);
 
   /** Hands out the prefetched token once (single-use), or mints a fresh one. */
   const takeToken = async (token: string): Promise<MintedToken> => {
@@ -416,9 +377,7 @@ function TutorSession({
       <Card>
         <CardContent className="flex flex-col items-center gap-6 py-10">
           <div className="relative flex h-48 w-48 items-center justify-center">
-            {/* Speaking glow - the scene itself keeps orbiting regardless of
-                speaking state, so the "it's talking" cue comes from this
-                pulse instead of anything inside the scene. */}
+            {/* Speaking glow: the "it's talking" cue. The avatar itself only blinks. */}
             <motion.div
               aria-hidden
               className="absolute inset-0 rounded-full bg-primary/25 blur-2xl"
@@ -448,31 +407,7 @@ function TutorSession({
                 ease: "easeInOut",
               }}
             >
-              {avatarEnabled ? (
-                <SplineErrorBoundary fallback={<AvatarFallback />}>
-                  <Suspense
-                    fallback={
-                      <div className="flex h-full w-full items-center justify-center">
-                        <OrbitalLoader size="sm" />
-                      </div>
-                    }
-                  >
-                    <Spline
-                      scene={TUTOR_AVATAR_SCENE}
-                      style={{
-                        width: "170%",
-                        height: "170%",
-                        position: "absolute",
-                        top: "50%",
-                        left: "50%",
-                        transform: "translate(-50%, -50%)",
-                      }}
-                    />
-                  </Suspense>
-                </SplineErrorBoundary>
-              ) : (
-                <AvatarFallback />
-              )}
+              <TutorAvatar className="size-full" />
             </motion.div>
             <span className="sr-only" role="status" aria-live="polite">
               {statusText}

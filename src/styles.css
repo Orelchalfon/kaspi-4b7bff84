@@ -75,6 +75,21 @@
   }
 }
 
+/* TutorAvatar (components/tutor-avatar.tsx): shows the closed-eyes frame for a moment. */
+@keyframes tutor-blink {
+  0%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* AuthLoader (components/ui/auth-loader.tsx): gentle scale "breath" + title fade. */
 @keyframes auth-loader-breathe {
   0%,
