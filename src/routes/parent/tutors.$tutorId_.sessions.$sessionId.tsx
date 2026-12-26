@@ -12,7 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getTutorSessionTranscript, type TutorTranscriptMessage } from "@/server/tutor-transcript";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/parent/tutors/$tutorId/sessions/$sessionId")({
+export const Route = createFileRoute("/parent/tutors/$tutorId_/sessions/$sessionId")({
   component: SessionTranscript,
 });
 
