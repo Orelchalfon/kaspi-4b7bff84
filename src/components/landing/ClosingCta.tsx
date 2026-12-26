@@ -10,13 +10,7 @@ import { ctaInteractions, fadeUp, viewportOnce } from "./motion/variants";
 export function ClosingCta() {
   return (
     <section aria-labelledby="closing-headline" className="relative overflow-hidden bg-background">
-      {/* Soft brand-blue glows behind the card give the frosted glass something to blur. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 m-auto size-[28rem] max-w-full rounded-full bg-primary/15 blur-3xl" />
-        <div className="absolute start-[15%] top-[20%] size-64 rounded-full bg-ks-cyan-soft blur-3xl" />
-      </div>
-
-      <div className="relative mx-auto max-w-3xl px-5 py-20 md:py-24">
+      <div className="relative mx-auto max-w-3xl px-5 py-16 md:py-24">
         <m.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={fadeUp}>
           <GradientBorderCard contentClassName="px-6 py-12 text-center md:px-12 md:py-16">
             <h2
@@ -26,10 +20,11 @@ export function ClosingCta() {
               מוכנים להתחיל את השגרה החדשה?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              ההרשמה לוקחת פחות מדקה ואין צורך בפרטי תשלום.
+              ההרשמה חינם ואין צורך בפרטי תשלום. מתחילים עם משימה אחת, ומשם השגרה בונה את עצמה.
             </p>
 
-            <m.div {...ctaInteractions} className="mt-8 inline-block">
+            {/* tabIndex=-1: see Hero.tsx. Keeps the button as the only keyboard stop. */}
+            <m.div {...ctaInteractions} tabIndex={-1} className="mt-8 inline-block">
               <Button asChild size="lg" className="h-12 rounded-xl px-8 text-base font-semibold">
                 <Link to="/signup">התחל בחינם</Link>
               </Button>
@@ -52,7 +47,9 @@ export function Footer() {
           <span className="text-sm font-semibold text-foreground">
             <bdi>Kasp</bdi>
           </span>
-          <span className="text-xs text-muted-foreground">© OCD&#123;ev&#125; 2026</span>
+          <span className="text-xs text-muted-foreground">
+            <bdi dir="ltr">© OCD&#123;ev&#125; 2026</bdi>
+          </span>
         </div>
 
         <nav aria-label="קישורי תחתית">

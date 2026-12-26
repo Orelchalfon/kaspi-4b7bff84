@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
-import { ArrowDown, Check, Coins, PiggyBank, Sparkles } from "lucide-react";
+import { ArrowDown, Check, PiggyBank, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { CoinMark } from "./CoinMark";
 import { ctaInteractions, deviceFrameReveal, easeOutSoft } from "./motion/variants";
+import { Signed } from "./Signed";
 import { useCountUp } from "./use-count-up";
 
 const BASE_BALANCE = 128;
@@ -76,33 +78,28 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28"
+      className="relative overflow-hidden pt-28 pb-12 md:pt-36 md:pb-16"
     >
       <CyanWash />
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 md:grid-cols-[1.05fr_1fr] md:gap-16 md:px-8">
         <div className="text-start">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              מערכת תגמולים למשפחות
-            </span>
-          </div>
-
           <h1
             id="hero-headline"
-            className="mt-5 text-[2.5rem] leading-[1.05] font-bold tracking-tight text-foreground md:text-6xl"
+            className="text-[2.5rem] leading-[1.1] font-bold tracking-tight text-balance text-foreground md:text-6xl md:leading-[1.08]"
           >
             המשפחה לומדת לחסוך, <span className="text-primary">יחד.</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            ההורים מגדירים משימות, הילדים צוברים מטבעות, ואחוז מכל תגמול עובר לבד לחיסכון. בלי
-            תזכורות, בלי ויכוחים.
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
+            הילדים מרוויחים מטבעות על משימות, חלק מכל תגמול נחסך אוטומטית, והמטרות מלמדות סבלנות.
+            ההורים מאשרים כל צעד, ומקבלים סיבה טבעית לדבר איתם על כסף.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <m.div {...ctaInteractions}>
+            {/* tabIndex=-1: framer-motion adds tabindex=0 to a div with whileTap, which would give
+                the CTA a second, unlabeled keyboard stop. The link inside is the only stop. */}
+            <m.div {...ctaInteractions} tabIndex={-1}>
               <Link
                 to="/signup"
                 className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -119,8 +116,12 @@ export function Hero() {
             </a>
           </div>
 
-          <p className="mt-6 max-w-md text-sm text-muted-foreground/80">
-            <bdi>Kasp</bdi> היא סביבת תרגול משפחתית. המטבעות וירטואליים, ההרגל אמיתי.
+          <p className="mt-7 flex max-w-md items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            <span>
+              <strong className="font-semibold text-foreground">מטבעות וירטואליים בלבד.</strong> אין
+              חיבור לחשבון בנק ואין כסף אמיתי באפליקציה, רק הרגלים אמיתיים.
+            </span>
           </p>
         </div>
 
@@ -202,19 +203,19 @@ function DeviceFrame({ done, balance }: { done: boolean; balance: number }) {
       <div className="overflow-hidden rounded-2xl bg-background">
         <div className="flex items-center justify-between px-4 pt-4">
           <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-accent-foreground">
               נ
             </span>
             <div className="leading-tight">
               <p className="text-sm font-semibold text-foreground">נועם</p>
-              <p className="text-[11px] text-muted-foreground">שלום, איזה כיף שחזרת</p>
+              <p className="text-xs text-muted-foreground">שלום, איזה כיף שחזרת</p>
             </div>
           </div>
-          <span className="text-[10px] font-medium text-muted-foreground">היום</span>
+          <span className="text-xs font-medium text-muted-foreground">היום</span>
         </div>
 
         <div className="mx-4 mt-4 rounded-xl border border-primary/10 bg-gradient-to-b from-primary/[0.04] to-transparent p-4">
-          <p className="text-[11px] font-medium text-muted-foreground">היתרה שלי</p>
+          <p className="text-xs font-medium text-muted-foreground">היתרה שלי</p>
           <div className="mt-1 flex items-baseline gap-2">
             <span
               className="text-3xl font-bold tracking-tight text-foreground"
@@ -223,8 +224,8 @@ function DeviceFrame({ done, balance }: { done: boolean; balance: number }) {
               {balance}
             </span>
             <span className="text-sm font-medium text-muted-foreground">מטבעות</span>
-            <span className="ms-auto flex h-8 w-8 items-center justify-center rounded-full bg-coin/15 text-coin-foreground">
-              <Coins className="h-4 w-4" aria-hidden />
+            <span className="ms-auto flex h-9 w-9 items-center justify-center rounded-full bg-coin/15">
+              <CoinMark className="size-6" />
             </span>
           </div>
         </div>
@@ -241,7 +242,9 @@ function DeviceFrame({ done, balance }: { done: boolean; balance: number }) {
               </span>
               <span className="text-sm font-medium text-foreground">סידרתי את החדר</span>
             </div>
-            <span className="text-xs font-semibold text-success-text">+10</span>
+            <span className="text-xs font-semibold text-success-text">
+              <Signed>+10</Signed>
+            </span>
           </li>
           <li
             className={cn(
@@ -288,7 +291,7 @@ function DeviceFrame({ done, balance }: { done: boolean; balance: number }) {
                 done ? "text-success-text" : "text-muted-foreground",
               )}
             >
-              +10
+              <Signed>+10</Signed>
             </span>
           </li>
         </ul>
@@ -305,15 +308,15 @@ function ApprovalToast() {
       </span>
       <div className="leading-tight">
         <p className="text-sm font-semibold text-foreground">המשימה אושרה</p>
-        <p className="mt-0.5 flex items-center gap-2 text-[11px] text-muted-foreground">
+        <p className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1 font-semibold text-coin-foreground">
-            <Coins className="h-3 w-3" aria-hidden />
-            <span style={{ fontFeatureSettings: '"tnum"' }}>+9</span> ארנק
+            <CoinMark className="size-3.5" />
+            <Signed>+9</Signed> ארנק
           </span>
           <span className="text-muted-foreground/40">·</span>
           <span className="inline-flex items-center gap-1 font-semibold text-primary">
             <PiggyBank className="h-3 w-3" aria-hidden />
-            <span style={{ fontFeatureSettings: '"tnum"' }}>+1</span> חיסכון
+            <Signed>+1</Signed> חיסכון
           </span>
         </p>
       </div>

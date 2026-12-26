@@ -1,7 +1,10 @@
 import { m } from "framer-motion";
-import { ArrowDownRight, Bike, BookOpen, Check, Coins, PiggyBank } from "lucide-react";
+import { ArrowDownRight, Bike, BookOpen, Check, PiggyBank } from "lucide-react";
+
+import { CoinMark } from "./CoinMark";
 
 import { cardHoverLift, fadeUpItem, staggerContainer, viewportOnce } from "./motion/variants";
+import { Signed } from "./Signed";
 
 export function FeatureRows() {
   return (
@@ -9,7 +12,6 @@ export function FeatureRows() {
       <div className="mx-auto flex max-w-6xl flex-col gap-24 px-5 md:gap-32 md:px-8">
         <FeatureRow
           id="savings"
-          eyebrow="חיסכון"
           headline="חיסכון אוטומטי, בלי לחשוב על זה."
           body="קובעים אחוז פעם אחת בהגדרות המשפחה. בכל אישור משימה התגמול מתפצל לבד: חלק לארנק וחלק לקופת החיסכון. אין מה לזכור ואין מה להעביר ידנית."
           illustration={<SavingsIllustration />}
@@ -17,7 +19,6 @@ export function FeatureRows() {
         />
         <FeatureRow
           id="goals"
-          eyebrow="מטרות"
           headline="מטרה לכל ילד, בקצב שלו."
           body="יוצרים מטרה (אופניים? משחק?), בוחרים סכום קבוע ליום, לשבוע או לחודש, והילד מפקיד מהארנק או מהחיסכון בקצב שלו. ההרגל נבנה מהצעדים הקטנים."
           illustration={<GoalsIllustration />}
@@ -25,7 +26,6 @@ export function FeatureRows() {
         />
         <FeatureRow
           id="educate"
-          eyebrow="לימוד"
           headline="לומדים, וגם מרוויחים."
           body="ההורה בוחר נושאים: אנגלית, חשבון, תורה וכספים, וגם קובע כמה מטבעות מקבלים. הילד עונה על חידון של 5 שאלות שמותאמות לגיל ולכיתה שלו, ומי שעובר מקבל מטבעות לארנק, עם אותו פיצול לחיסכון. נושא אחד ביום."
           illustration={<EducateIllustration />}
@@ -38,14 +38,12 @@ export function FeatureRows() {
 
 function FeatureRow({
   id,
-  eyebrow,
   headline,
   body,
   illustration,
   reversed,
 }: {
   id: string;
-  eyebrow: string;
   headline: string;
   body: string;
   illustration: React.ReactNode;
@@ -61,8 +59,7 @@ function FeatureRow({
       className="grid scroll-mt-28 grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16"
     >
       <m.div variants={fadeUpItem} className={reversed ? "md:order-2" : "md:order-1"}>
-        <p className="text-sm font-medium text-primary">{eyebrow}</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl">
           {headline}
         </h2>
         <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -92,13 +89,13 @@ function SavingsIllustration() {
             </span>
             <div className="leading-tight">
               <p className="text-sm font-semibold text-foreground">החיסכון של נועם</p>
-              <p className="text-[11px] text-muted-foreground">‎10% מועבר אוטומטית</p>
+              <p className="text-xs text-muted-foreground">‎10% מועבר אוטומטית</p>
             </div>
           </div>
         </div>
 
         <div className="mt-5">
-          <p className="text-[11px] text-muted-foreground">היתרה</p>
+          <p className="text-xs text-muted-foreground">היתרה</p>
           <div className="mt-0.5 flex items-baseline gap-2">
             <span
               className="text-4xl font-bold tracking-tight text-foreground"
@@ -121,7 +118,7 @@ function SavingsIllustration() {
         <span className="text-base font-bold" style={{ fontFeatureSettings: '"tnum"' }}>
           10%
         </span>
-        <span className="text-[10px] font-medium opacity-80">מכל משימה</span>
+        <span className="text-xs font-medium opacity-80">מכל משימה</span>
       </Callout>
     </div>
   );
@@ -134,11 +131,8 @@ function SavingsRow({ date, amount }: { date: string; amount: string }) {
         <ArrowDownRight className="h-3.5 w-3.5 text-primary" aria-hidden />
         <span className="text-xs text-muted-foreground">{date}</span>
       </div>
-      <span
-        className="text-sm font-semibold text-primary"
-        style={{ fontFeatureSettings: '"tnum"' }}
-      >
-        {amount}
+      <span className="text-sm font-semibold text-primary">
+        <Signed>{amount}</Signed>
       </span>
     </div>
   );
@@ -164,7 +158,7 @@ function GoalsIllustration() {
         <span className="text-base font-bold" style={{ fontFeatureSettings: '"tnum"' }}>
           20
         </span>
-        <span className="text-[10px] font-medium opacity-80">כל שבוע</span>
+        <span className="text-xs font-medium opacity-80">כל שבוע</span>
       </Callout>
     </div>
   );
@@ -208,10 +202,10 @@ function GoalCard({
       </div>
 
       <div className="mt-3 flex items-center justify-between">
-        <p className="text-[11px] text-muted-foreground">{cycle}</p>
+        <p className="text-xs text-muted-foreground">{cycle}</p>
         {!secondary && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">
-            <Coins className="h-3 w-3" aria-hidden />
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+            <CoinMark className="size-3.5" />
             הפקד 20
           </span>
         )}
@@ -230,7 +224,7 @@ function EducateIllustration() {
           </span>
           <div className="leading-tight">
             <p className="text-sm font-semibold text-foreground">חידון בחשבון</p>
-            <p className="text-[11px] text-muted-foreground">שאלה 3 מתוך 5</p>
+            <p className="text-xs text-muted-foreground">שאלה 3 מתוך 5</p>
           </div>
         </div>
 
@@ -250,20 +244,17 @@ function EducateIllustration() {
             <Check className="h-3.5 w-3.5 text-success" aria-hidden />
             עברת! המטבעות נוספו אוטומטית
           </span>
-          <span
-            className="text-sm font-semibold text-primary"
-            style={{ fontFeatureSettings: '"tnum"' }}
-          >
-            +5
+          <span className="text-sm font-semibold text-primary">
+            <Signed>+5</Signed>
           </span>
         </div>
       </div>
 
       <Callout className="-top-3 end-4">
-        <span className="text-base font-bold" style={{ fontFeatureSettings: '"tnum"' }}>
-          +5
+        <span className="text-base font-bold">
+          <Signed>+5</Signed>
         </span>
-        <span className="text-[10px] font-medium opacity-80">לכל נושא ביום</span>
+        <span className="text-xs font-medium opacity-80">לכל נושא ביום</span>
       </Callout>
     </div>
   );
@@ -274,7 +265,7 @@ function QuizChoice({ label, selected = false }: { label: string; selected?: boo
     <div
       className={
         selected
-          ? "rounded-lg border border-primary bg-primary/10 px-3 py-2 text-xs font-semibold text-primary"
+          ? "rounded-lg border border-primary bg-primary/10 px-3 py-2 text-xs font-semibold text-accent-foreground"
           : "rounded-lg border border-border bg-background/60 px-3 py-2 text-xs text-foreground"
       }
       style={{ fontFeatureSettings: '"tnum"' }}

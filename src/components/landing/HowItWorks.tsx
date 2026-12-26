@@ -7,12 +7,14 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { Check, Coins, PiggyBank } from "lucide-react";
+import { Check, PiggyBank } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { easeOutSoft, fadeUp, fadeUpItem, staggerContainer, viewportOnce } from "./motion/variants";
+import { CoinMark } from "./CoinMark";
+import { Signed } from "./Signed";
 import { useCountUp } from "./use-count-up";
 import { useStepCycle } from "./use-step-cycle";
 
@@ -54,7 +56,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-headline"
-      className="relative scroll-mt-20 py-20 md:py-28"
+      className="relative scroll-mt-20 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <m.div
@@ -64,10 +66,9 @@ export function HowItWorks() {
           variants={fadeUp}
           className="max-w-2xl"
         >
-          <p className="text-sm font-medium text-primary">איך זה עובד</p>
           <h2
             id="how-headline"
-            className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+            className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
           >
             שגרה אחת, ברורה לכולם.
           </h2>
@@ -180,24 +181,24 @@ function StepCard({
 function ParentTaskIllustration({ active }: { active: boolean }) {
   return (
     <div className="rounded-lg bg-card p-3">
-      <p className="text-[10px] font-medium text-muted-foreground">משימה חדשה</p>
+      <p className="text-xs font-medium text-muted-foreground">משימה חדשה</p>
       <div className="mt-2 space-y-2">
         <div className="rounded-md border border-border bg-background px-2.5 py-1.5">
-          <p className="text-[10px] text-muted-foreground">כותרת</p>
+          <p className="text-xs text-muted-foreground">כותרת</p>
           <p className="text-xs font-semibold text-foreground">לסדר את חדר השינה</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex-1 rounded-md border border-border bg-background px-2.5 py-1.5">
-            <p className="text-[10px] text-muted-foreground">תגמול</p>
+            <p className="text-xs text-muted-foreground">תגמול</p>
             <p className="flex items-center gap-1 text-xs font-semibold text-foreground">
-              <Coins className="h-3 w-3 text-coin" aria-hidden />
+              <CoinMark className="size-3.5" />
               <span style={{ fontFeatureSettings: '"tnum"' }}>10</span>
             </p>
           </div>
           <m.div
             animate={active ? { scale: [1, 0.94, 1] } : { scale: 1 }}
             transition={{ duration: 0.3, ease: easeOutSoft }}
-            className="self-end rounded-md bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground"
+            className="self-end rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
           >
             שלח
           </m.div>
@@ -225,7 +226,7 @@ function ChildDoneIllustration({ active }: { active: boolean }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.6 }}
                   transition={{ duration: 0.25, ease: easeOutSoft }}
-                  className="absolute inset-0 flex items-center justify-center gap-0.5 rounded-full bg-success/15 px-2 text-[9px] font-medium text-success-text"
+                  className="absolute inset-0 flex items-center justify-center gap-0.5 rounded-full bg-success/15 px-2 text-xs font-medium text-success-text"
                 >
                   <Check className="h-2.5 w-2.5" aria-hidden />
                   נשלח
@@ -237,7 +238,7 @@ function ChildDoneIllustration({ active }: { active: boolean }) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, scale: 0.6 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute inset-0 flex items-center justify-center rounded-full bg-warning/15 px-2 text-[9px] font-medium text-warning-foreground"
+                  className="absolute inset-0 flex items-center justify-center rounded-full bg-warning/15 px-2 text-xs font-medium text-warning-foreground"
                 >
                   פעיל
                 </m.span>
@@ -245,7 +246,7 @@ function ChildDoneIllustration({ active }: { active: boolean }) {
             </AnimatePresence>
           </span>
         </div>
-        <p className="mt-1 text-[10px] text-muted-foreground">תגמול: 10 מטבעות</p>
+        <p className="mt-1 text-xs text-muted-foreground">תגמול: 10 מטבעות</p>
       </div>
       <m.div
         animate={active ? { scale: [1, 0.94, 1] } : { scale: 1 }}
@@ -265,33 +266,27 @@ function SplitPayoutIllustration({ active }: { active: boolean }) {
   return (
     <div className="grid grid-cols-2 gap-2">
       <div className="rounded-lg border border-foreground/5 bg-card p-3">
-        <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
-          <Coins className="h-3 w-3 text-coin" aria-hidden />
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <CoinMark className="size-3.5" />
           ארנק
         </div>
-        <p
-          className="mt-1 text-lg font-bold text-foreground"
-          style={{ fontFeatureSettings: '"tnum"' }}
-        >
-          +{wallet}
+        <p className="mt-1 text-lg font-bold text-foreground">
+          <Signed>+{wallet}</Signed>
         </p>
       </div>
       <div className="rounded-lg border border-foreground/5 bg-card p-3">
-        <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <PiggyBank className="h-3 w-3 text-primary" aria-hidden />
           חיסכון
         </div>
-        <p
-          className="mt-1 text-lg font-bold text-primary"
-          style={{ fontFeatureSettings: '"tnum"' }}
-        >
-          +{savings}
+        <p className="mt-1 text-lg font-bold text-primary">
+          <Signed>+{savings}</Signed>
         </p>
       </div>
       <m.div
         animate={active ? { scale: [1, 1.05, 1] } : { scale: 1 }}
         transition={{ duration: 0.4, ease: easeOutSoft }}
-        className="col-span-2 mt-1 flex items-center justify-center rounded-md bg-success/10 py-1.5 text-[10px] font-medium text-success-text"
+        className="col-span-2 mt-1 flex items-center justify-center rounded-md bg-success/10 py-1.5 text-xs font-medium text-success-text"
       >
         <Check className="me-1 h-3 w-3" aria-hidden />
         פיצול 10% אוטומטי

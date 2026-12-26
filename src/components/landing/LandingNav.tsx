@@ -84,7 +84,7 @@ export function LandingNav() {
       >
         <Link
           to="/"
-          className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Kasp — דף הבית"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -96,12 +96,12 @@ export function LandingNav() {
         </Link>
 
         <nav className="hidden md:block" aria-label="ניווט ראשי">
-          <ul className="flex items-center gap-8 text-sm text-muted-foreground">
+          <ul className="flex items-center gap-4 text-sm text-muted-foreground lg:gap-6">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-md transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                  className="inline-flex min-h-11 items-center rounded-md px-1.5 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
                   {link.label}
                 </a>

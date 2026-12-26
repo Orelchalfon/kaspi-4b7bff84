@@ -70,7 +70,22 @@ export function TutorAvatarScene() {
       {inView ? (
         <SplineErrorBoundary fallback={<SceneFallback />}>
           <Suspense fallback={<ScenePlaceholder />}>
-            <Spline scene={TUTOR_AVATAR_SCENE} style={{ width: "100%", height: "100%" }} />
+            {/* Same crop as the child tutor page (routes/child/tutors.$tutorId.tsx): the scene is
+                oversized and centered inside a circular overflow-hidden mask, so the corner
+                "Built with Spline" badge falls outside the visible area. */}
+            <div className="absolute inset-0 m-auto aspect-square w-[min(88%,320px)] overflow-hidden rounded-full">
+              <Spline
+                scene={TUTOR_AVATAR_SCENE}
+                style={{
+                  width: "170%",
+                  height: "170%",
+                  position: "absolute",
+                  top: "50%",
+                  left: "50%",
+                  transform: "translate(-50%, -50%)",
+                }}
+              />
+            </div>
           </Suspense>
         </SplineErrorBoundary>
       ) : (

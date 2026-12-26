@@ -32,7 +32,7 @@ const items = [
   },
   {
     q: "השיחות עם החונך הקולי מוקלטות? ההורה יכול לראות מה נאמר?",
-    a: "כן. כל שיחה נשמרת כתמליל שההורה יכול לפתוח בכל עת מלוח הבקרה. לחונך יש גם כללי בטיחות קבועים: הוא לא מבקש פרטים אישיים, לא נכנס לתוכן לא הולם, ומפנה למבוגר אחראי אם הילד משתף במצוקה.",
+    a: "כן. כל שיחה נשמרת כתמליל שההורה יכול לפתוח בכל עת מלוח הבקרה. ההורה הוא גם מי שקובע את הנושא, תת-הנושא והאישיות של החונך.",
   },
   {
     q: "יש אפליקציה למובייל?",
@@ -49,10 +49,9 @@ export function Faq() {
     <section aria-labelledby="faq-headline" className="relative py-20 md:py-28">
       <div className="mx-auto max-w-2xl px-5 md:px-8">
         <m.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={fadeUp}>
-          <p className="text-sm font-medium text-primary">שאלות נפוצות</p>
           <h2
             id="faq-headline"
-            className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+            className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
           >
             שאלות של הורים, תשובות ישירות.
           </h2>
@@ -72,7 +71,9 @@ export function Faq() {
                 value={`item-${i}`}
                 className="border-b border-foreground/8 last:border-b-0"
               >
-                <AccordionTrigger className="py-5 text-base font-medium text-foreground hover:no-underline md:text-lg">
+                {/* Focus ring is scoped here, not in the shared ui/accordion, so other pages keep
+                    their current behavior. */}
+                <AccordionTrigger className="rounded-lg py-5 text-base font-medium text-foreground hover:no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:text-lg">
                   {item.q}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground md:text-base">
