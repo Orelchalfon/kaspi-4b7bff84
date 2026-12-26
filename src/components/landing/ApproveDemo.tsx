@@ -20,11 +20,16 @@ export function ApproveDemo() {
   const [pct, setPct] = useState(10); // The product's default savings percentage.
   const [approved, setApproved] = useState(false);
   const [totals, setTotals] = useState({ wallet: 0, savings: 0 });
+  // Coins that have reached their pot, so the totals count up as each one arrives.
+  const [landed, setLanded] = useState(REWARD);
   const stageRef = useRef<HTMLDivElement>(null);
   // Where each coin was before the click, so it can travel from there to its new place.
   const coinsFrom = useRef<Map<string, DOMRect> | null>(null);
 
   const split = splitReward(REWARD, pct);
+  // Coins land in order: the wallet's share first, then the savings share.
+  const walletInAir = Math.max(0, split.wallet - landed);
+  const savingsInAir = REWARD - landed - walletInAir;
 
   const coinElements = () =>
     Array.from(stageRef.current?.querySelectorAll<HTMLElement>("[data-coin]") ?? []);
@@ -36,6 +41,7 @@ export function ApproveDemo() {
     if (!approved) {
       setTotals((t) => ({ wallet: t.wallet + split.wallet, savings: t.savings + split.savings }));
     }
+    setLanded(REWARD);
     setApproved(!approved);
   };
 
@@ -46,6 +52,7 @@ export function ApproveDemo() {
     if (!from || !approved) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    setLanded(0);
     const travels = coinElements().map((el, i) => {
       const start = from.get(el.dataset.coin!)!;
       const end = el.getBoundingClientRect();
@@ -53,7 +60,7 @@ export function ApproveDemo() {
       const dx = start.left + start.width / 2 - (end.left + end.width / 2);
       const dy = start.top + start.height / 2 - (end.top + end.height / 2);
       const scale = start.width / end.width;
-      return el.animate(
+      const travel = el.animate(
         [
           { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
           {
@@ -63,12 +70,14 @@ export function ApproveDemo() {
           { transform: "none" },
         ],
         {
-          duration: 620,
+          duration: 520,
           delay: i * COIN_STAGGER_MS,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "backwards",
         },
       );
+      travel.onfinish = () => setLanded((n) => n + 1);
+      return travel;
     });
     return () => travels.forEach((t) => t.cancel());
   }, [approved]);
@@ -132,7 +141,7 @@ export function ApproveDemo() {
         <Pot
           icon={<Wallet className="size-4" aria-hidden />}
           label="ארנק"
-          total={totals.wallet}
+          total={totals.wallet - walletInAir}
           share={split.wallet}
           approved={approved}
           coins={COINS.slice(0, split.wallet)}
@@ -140,7 +149,7 @@ export function ApproveDemo() {
         <Pot
           icon={<PiggyBank className="size-4" aria-hidden />}
           label="חיסכון"
-          total={totals.savings}
+          total={totals.savings - savingsInAir}
           share={split.savings}
           approved={approved}
           coins={COINS.slice(split.wallet)}

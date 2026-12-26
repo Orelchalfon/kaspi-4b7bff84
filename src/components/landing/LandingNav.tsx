@@ -132,7 +132,8 @@ export function LandingNav() {
             aria-controls="landing-mobile-menu"
             className="inline-flex size-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
           >
-            <MenuToggleIcon open={open} className="size-6" duration={reduceMotion ? 0 : 300} />
+            {/* Reduced motion is handled in styles.css; branching here would break hydration. */}
+            <MenuToggleIcon open={open} className="size-6" duration={300} />
           </button>
         </div>
       </div>
