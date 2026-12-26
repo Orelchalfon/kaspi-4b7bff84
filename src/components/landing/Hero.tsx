@@ -87,7 +87,7 @@ export function Hero() {
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
             הילדים מרוויחים מטבעות על משימות, חלק מכל תגמול נחסך אוטומטית, והמטרות מלמדות סבלנות.
-            ההורים מאשרים כל צעד, ומקבלים סיבה טבעית לדבר איתם על כסף.
+            ההורים מאשרים כל משימה, ומקבלים סיבה טבעית לדבר איתם על כסף.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
