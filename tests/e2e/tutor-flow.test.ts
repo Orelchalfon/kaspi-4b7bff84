@@ -247,3 +247,54 @@ describe("tutor_sessions: RLS", () => {
     expect(error).not.toBeNull();
   });
 });
+
+describe("tutor quota: 60 minutes per household per month", () => {
+  const conv = (n: number) => `e2e-${householdA}-${n}`;
+  const reserve = (child: string, n: number) =>
+    admin.rpc("reserve_tutor_call", {
+      _household: householdA,
+      _child: child,
+      _conversation: conv(n),
+    });
+
+  it("siblings share one quota, and settling a call frees minutes", async () => {
+    const sibling = await createChildUser("tutor-siblingA", householdA);
+    try {
+      const { data: kids } = await admin
+        .from("child_profiles")
+        .select("id")
+        .eq("household_id", householdA);
+      const [first, second] = (kids ?? []).map((k) => k.id);
+      expect(second).toBeTruthy();
+
+      for (let n = 1; n <= 6; n++) {
+        const { data, error } = await reserve(n % 2 ? first : second, n);
+        expect(error).toBeNull();
+        expect(data).toBe(true);
+      }
+      expect((await reserve(second, 7)).data).toBe(false);
+
+      // Nine minutes used instead of ten is still not enough for a full call.
+      await admin.from("tutor_usage").update({ used_seconds: 540 }).eq("conversation_id", conv(1));
+      expect((await reserve(first, 7)).data).toBe(false);
+      await admin.from("tutor_usage").update({ used_seconds: 0 }).eq("conversation_id", conv(1));
+      expect((await reserve(first, 7)).data).toBe(true);
+    } finally {
+      await deleteUser(sibling.userId);
+    }
+  });
+
+  it("clients cannot read the ledger or reserve", async () => {
+    for (const user of [parentA, childA]) {
+      const sb = userClient(user.accessToken);
+      const { data } = await sb.from("tutor_usage").select("conversation_id");
+      expect(data ?? []).toEqual([]);
+      const { error } = await sb.rpc("reserve_tutor_call", {
+        _household: householdA,
+        _child: householdA,
+        _conversation: "client-attempt",
+      });
+      expect(error).not.toBeNull();
+    }
+  });
+});

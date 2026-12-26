@@ -23,10 +23,6 @@ import { mintTutorConversationToken } from "@/server/tutor-session";
 // start the call with no audio.
 const CONNECTION_DELAY = { default: 0, android: 500, ios: 0 };
 
-// Conversation tokens are short-lived and single-use; a prefetched one older than this
-// is discarded and a fresh one minted on click.
-const TOKEN_MAX_AGE_MS = 5 * 60 * 1000;
-
 export const Route = createFileRoute("/child/tutors/$tutorId")({
   component: ChildTutorSessionPage,
 });
@@ -48,13 +44,6 @@ interface TranscriptMessage {
 }
 
 type MicIssue = "denied" | "missing" | "unsupported";
-
-type MintedToken = Awaited<ReturnType<typeof mintTutorConversationToken>>;
-
-interface PrefetchedToken {
-  promise: Promise<MintedToken | null>;
-  mintedAt: number;
-}
 
 const MIC_ISSUE_COPY: Record<MicIssue, { title: string; body: string }> = {
   denied: {
@@ -165,40 +154,15 @@ function TutorSession({
   const [micIssue, setMicIssue] = useState<MicIssue | null>(null);
   const sessionIdRef = useRef<string | null>(null);
   const transcriptRef = useRef<TranscriptMessage[]>([]);
-  const prefetchedTokenRef = useRef<PrefetchedToken | null>(null);
   const startedAtRef = useRef<number | null>(null);
   const accessToken = session?.access_token;
 
+  // Minted on click only: every mint reserves minutes from the household quota.
   const mintToken = (token: string) =>
     mintTutorConversationToken({
       data: { tutorId: tutor.id },
       headers: { Authorization: `Bearer ${token}` },
     });
-
-  // Mint the conversation token while the child is still reading the page, so the click
-  // goes straight to the WebRTC handshake instead of waiting on our server + ElevenLabs.
-  useEffect(() => {
-    if (phase !== "idle" || !accessToken || prefetchedTokenRef.current) return;
-    prefetchedTokenRef.current = {
-      promise: mintToken(accessToken).catch((err: unknown) => {
-        console.warn("[tutor session] token prefetch failed, will retry on click", err);
-        return null;
-      }),
-      mintedAt: Date.now(),
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- mintToken only closes over tutor.id
-  }, [phase, accessToken, tutor.id]);
-
-  /** Hands out the prefetched token once (single-use), or mints a fresh one. */
-  const takeToken = async (token: string): Promise<MintedToken> => {
-    const prefetched = prefetchedTokenRef.current;
-    prefetchedTokenRef.current = null;
-    if (prefetched && Date.now() - prefetched.mintedAt < TOKEN_MAX_AGE_MS) {
-      const result = await prefetched.promise;
-      if (result) return result;
-    }
-    return mintToken(token);
-  };
 
   useEffect(() => {
     transcriptRef.current = transcript;
@@ -293,7 +257,7 @@ function TutorSession({
         })
         .select("id")
         .single(),
-      takeToken(accessToken),
+      mintToken(accessToken),
     ]);
 
     const created = insertResult.status === "fulfilled" ? insertResult.value.data : null;
@@ -308,7 +272,15 @@ function TutorSession({
       // A row that was created but can never connect shouldn't linger as "active".
       if (created) await finishSession("failed");
       sessionIdRef.current = null;
-      toast.error("לא הצלחנו להתחיל את השיחה. נסו שוב.");
+      const outOfMinutes =
+        tokenResult.status === "rejected" &&
+        tokenResult.reason instanceof Error &&
+        tokenResult.reason.message === "quota_exceeded";
+      toast.error(
+        outOfMinutes
+          ? "נגמרו דקות השיחה של המשפחה לחודש הזה."
+          : "לא הצלחנו להתחיל את השיחה. נסו שוב.",
+      );
       setPhase("idle");
       return;
     }

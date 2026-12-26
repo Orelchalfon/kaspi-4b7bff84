@@ -100,8 +100,9 @@ ${buildSafetyFloorHe(tutor.language)}
 `.trim();
 }
 
+// Spoken verbatim, so only the short subject label goes in - never the topic.
 export function buildTutorFirstMessage(tutor: TutorConfig): string {
-  return `שלום! בואו נתחיל את השיחה שלנו. היום נדבר על ${tutor.topic}.`;
+  return `שלום! כיף שבאת. היום נדבר על ${tutor.subject}. מוכנים להתחיל?`;
 }
 
 // Sourced directly from the installed @elevenlabs/client's BaseSessionConfig,
