@@ -75,6 +75,21 @@
   }
 }
 
+/* TutorAvatar (components/tutor-avatar.tsx): shows the closed-eyes frame for a moment. */
+@keyframes tutor-blink {
+  0%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* AuthLoader (components/ui/auth-loader.tsx): gentle scale "breath" + title fade. */
 @keyframes auth-loader-breathe {
   0%,
@@ -230,21 +245,59 @@
     animation: border-spin 6s linear infinite;
   }
 
-  /* Honor the OS "reduce motion" setting app-wide: pulses, spins, scale-on-press,
-     enter/exit transitions and smooth anchor scrolling all collapse to instant. */
+  /* "Reduce motion" means less movement, not no feedback. Instead of zeroing every duration
+     (which also erased fades that confirm a state change), each kind of motion is handled
+     on its own:
+       - Movement (slide, zoom, spin, blur on enter/exit; scale/translate transitions; height
+         animations; smooth scrolling) is removed.
+       - Opacity and color changes keep their authored (short) durations, so dialogs, menus and
+         toasts still fade in and out and hover/focus/selected states still ease.
+       - Large decorative loops stop. Small spinners, skeleton pulses and the caret keep going:
+         they are the only sign that something is loading. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+
+    /* tw-animate-css enter/exit keyframes read these variables: neutralise every movement
+       axis and keep only the opacity ones (fade-in-* / fade-out-*). */
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      animation-delay: 0s !important;
-      transition-duration: 0.01ms !important;
-      transition-delay: 0s !important;
+      --tw-enter-translate-x: 0 !important;
+      --tw-enter-translate-y: 0 !important;
+      --tw-enter-scale: 1 !important;
+      --tw-enter-rotate: 0 !important;
+      --tw-enter-blur: 0 !important;
+      --tw-exit-translate-x: 0 !important;
+      --tw-exit-translate-y: 0 !important;
+      --tw-exit-scale: 1 !important;
+      --tw-exit-rotate: 0 !important;
+      --tw-exit-blur: 0 !important;
+
+      /* Only color/opacity may transition. Transform, translate, scale, width and height
+         transitions (hover lift, press scale, progress-bar growth) become instant; elements
+         without an authored transition are unaffected because their duration is still 0. */
+      transition-property:
+        color, background-color, border-color, text-decoration-color, fill, stroke, opacity,
+        box-shadow !important;
       scroll-behavior: auto !important;
+    }
+
+    /* Height keyframes (accordion, collapsible): no movement-free equivalent, so open and
+       close instantly. Radix unmounts closed content right away when there is no animation. */
+    [class*="animate-accordion"],
+    [class*="animate-collapsible"] {
+      animation: none !important;
+    }
+
+    /* Large decorative loops. The landing CTA's rotating gradient border stays as a static
+       frame; the full-screen auth loader keeps its gentle opacity pulse but its rotating
+       rings and scale "breath" stop. */
+    .gradient-border-frame,
+    [class*="animate-[spin_"],
+    [class*="auth-loader-breathe"] {
+      animation: none !important;
     }
   }
 }

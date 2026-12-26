@@ -1,70 +1,64 @@
-import { m } from "framer-motion";
-import { Coins, Lock, ShieldCheck, EyeOff } from "lucide-react";
+import { Lock, ShieldCheck, EyeOff } from "lucide-react";
 
-import { fadeUp, fadeUpItem, staggerContainer, viewportOnce } from "./motion/variants";
+import { CoinMark } from "./CoinMark";
 
+// Outline coin so it matches the blue stroke icons beside it.
+function LineCoin({ className }: { className?: string }) {
+  return <CoinMark tone="line" className={className} />;
+}
+
+// Only claims the current product can back up: virtual coins, parent approval, per-family data
+// isolation, and no ads on the child's screen. No absolutes ("never") until the policy exists.
 const cells = [
   {
-    icon: Coins,
+    icon: LineCoin,
     title: "מטבעות וירטואליים בלבד",
     body: "אין חיבור לחשבון בנק ואין כסף אמיתי באפליקציה.",
   },
   {
     icon: ShieldCheck,
     title: "שליטה מלאה להורה",
-    body: "כל תגמול עובר אישור, וכל הגדרה בידיים שלכם.",
+    body: "כל משימה עוברת אישור, וכל הגדרה בידיים שלכם.",
   },
   {
     icon: Lock,
     title: "פרטיות למשפחה",
-    body: "המידע של המשפחה שלכם מבודד משאר המשפחות.",
+    body: "המידע של כל משפחה מופרד משאר המשפחות.",
   },
   {
     icon: EyeOff,
-    title: "ללא פרסומות, לעולם",
-    body: "המסך של הילד נקי. אין פרסומות ולא נמכר מידע.",
+    title: "מסך נקי לילד",
+    body: "המסך של הילד ממוקד, בלי פרסומות.",
   },
 ];
 
 export function TrustStrip() {
   return (
-    <section aria-labelledby="trust-headline" className="relative py-20 md:py-24">
+    <section aria-labelledby="trust-headline" className="relative py-8 md:py-14">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <m.h2
+        <h2
           id="trust-headline"
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeUp}
-          className="max-w-2xl text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
+          className="max-w-2xl text-xl font-semibold tracking-tight text-foreground md:text-2xl"
         >
-          ארבע הבטחות שלא משתנות.
-        </m.h2>
+          מה חשוב להורים לדעת לפני שמתחילים.
+        </h2>
 
-        <m.ul
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer}
-          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
-        >
+        {/* One container with hairline dividers (gap-px over a border-colored track) instead of
+            four separate cards: it reads as a single statement of how the product behaves. */}
+        <ul className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-sm sm:grid-cols-2 lg:grid-cols-4">
           {cells.map((cell) => {
             const Icon = cell.icon;
             return (
-              <m.li
-                key={cell.title}
-                variants={fadeUpItem}
-                className="rounded-2xl border border-primary/8 bg-card p-5"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/8 text-primary">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                </span>
-                <h3 className="mt-4 text-base font-semibold text-foreground">{cell.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{cell.body}</p>
-              </m.li>
+              <li key={cell.title} className="bg-card p-4 sm:p-5">
+                <h3 className="flex items-center gap-2.5 text-base font-semibold text-foreground">
+                  <Icon className="size-5 shrink-0 text-primary" />
+                  {cell.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{cell.body}</p>
+              </li>
             );
           })}
-        </m.ul>
+        </ul>
       </div>
     </section>
   );

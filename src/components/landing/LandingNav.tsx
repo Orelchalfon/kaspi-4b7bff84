@@ -84,7 +84,7 @@ export function LandingNav() {
       >
         <Link
           to="/"
-          className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Kasp — דף הבית"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -96,12 +96,12 @@ export function LandingNav() {
         </Link>
 
         <nav className="hidden md:block" aria-label="ניווט ראשי">
-          <ul className="flex items-center gap-8 text-sm text-muted-foreground">
+          <ul className="flex items-center gap-4 text-sm text-muted-foreground lg:gap-6">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-md transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                  className="inline-flex min-h-11 items-center rounded-md px-1.5 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
                   {link.label}
                 </a>
@@ -121,7 +121,7 @@ export function LandingNav() {
             to="/signup"
             className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            התחל בחינם
+            מתחילים בחינם
           </Link>
 
           <button
@@ -132,7 +132,8 @@ export function LandingNav() {
             aria-controls="landing-mobile-menu"
             className="inline-flex size-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
           >
-            <MenuToggleIcon open={open} className="size-6" duration={reduceMotion ? 0 : 300} />
+            {/* Reduced motion is handled in styles.css; branching here would break hydration. */}
+            <MenuToggleIcon open={open} className="size-6" duration={300} />
           </button>
         </div>
       </div>
@@ -179,7 +180,7 @@ export function LandingNav() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <Sparkles className="size-5 shrink-0" aria-hidden />
-                התחל בחינם
+                מתחילים בחינם
               </Link>
             </div>
           </m.div>

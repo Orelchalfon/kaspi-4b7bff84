@@ -1,70 +1,70 @@
-import { m } from "framer-motion";
-import { CheckCircle2, Mic } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
-import { fadeUpItem, staggerContainer, viewportOnce } from "./motion/variants";
-import { TutorAvatarScene } from "./TutorAvatarScene";
+import { TutorAvatar } from "@/components/tutor-avatar";
+import { cn } from "@/lib/utils";
+
+const points = [
+  "שיחת קול בזמן אמת, לא צ'אט טקסט.",
+  "ההורה קובע נושא, תת-נושא, אישיות (ידידותי / משעשע / רגוע / רציני) וקול.",
+  "כל שיחה נשמרת כתמליל, וההורה יכול לעבור עליה בכל עת.",
+];
+
+const sampleCall = [
+  { speaker: "החונך", text: "אם חוסכים 2 מטבעות בכל שבוע, כמה יהיו אחרי 4 שבועות?" },
+  { speaker: "נועם", text: "רגע... 8?" },
+  { speaker: "החונך", text: "נכון! ואיך הגעת לזה?" },
+];
 
 export function AiTutor() {
   return (
     <section
       id="ai-tutor"
       aria-labelledby="ai-tutor-headline"
-      className="relative scroll-mt-20 py-20 md:py-28"
+      className="scroll-mt-20 py-10 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <m.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer}
-          className="rounded-3xl border border-foreground/5 bg-card p-6 md:p-10"
-        >
-          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
-            <m.div variants={fadeUpItem}>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
-                <Mic className="h-3.5 w-3.5" aria-hidden />
-                חונך קולי
-              </span>
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-8">
+        <div>
+          <h2
+            id="ai-tutor-headline"
+            className="text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl"
+          >
+            חונך ש<span className="text-primary">מדבר איתו</span>, לא רק כותב לו.
+          </h2>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
+            ההורה בוחר נושא, תת-נושא ואישיות, והילד מנהל שיחת קול חיה עם החונך, כמו שיחת טלפון. זו
+            לא הודעת טקסט וגם לא חידון: זו שיחה מודרכת שמלמדת צעד אחר צעד, בעברית ובקצב של הילד.
+          </p>
+          <ul className="mt-6 space-y-3">
+            {points.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-base text-foreground">
+                <CheckCircle2 className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-              <h2
-                id="ai-tutor-headline"
-                className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
-              >
-                חונך ש<span className="text-primary">מדבר איתו</span>, לא רק כותב לו.
-              </h2>
-
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
-                ההורה בוחר נושא, תת-נושא ואישיות, והילד מנהל שיחת קול חיה עם החונך, כמו שיחת טלפון.
-                זו לא הודעת טקסט וגם לא חידון: זו שיחה מודרכת שמלמדת צעד אחר צעד, בעברית ובקצב של
-                הילד.
-              </p>
-
-              <ul className="mt-5 space-y-2.5">
-                <li className="flex items-start gap-2 text-sm text-foreground">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" aria-hidden />
-                  <span>שיחת קול בזמן אמת, לא צ'אט טקסט.</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-foreground">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" aria-hidden />
-                  <span>
-                    ההורה קובע נושא, תת-נושא, אישיות (ידידותי / משעשע / רגוע / רציני) וקול.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-foreground">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" aria-hidden />
-                  <span>
-                    כללי בטיחות קבועים: החונך לא שואל פרטים אישיים, לא נכנס לתוכן לא הולם ומפנה
-                    להורה בעת הצורך.
-                  </span>
-                </li>
-              </ul>
-            </m.div>
-
-            <m.div variants={fadeUpItem} className="min-h-[320px] md:min-h-[380px]">
-              <TutorAvatarScene />
-            </m.div>
-          </div>
-        </m.div>
+        <figure className="flex flex-col items-center">
+          <TutorAvatar className="w-44 md:w-60" />
+          <figcaption className="mt-6 text-sm font-medium text-muted-foreground">
+            שיחה לדוגמה
+          </figcaption>
+          <dl className="mt-3 w-full max-w-md space-y-3">
+            {sampleCall.map((line) => (
+              <div key={line.text} className="flex gap-3 text-base leading-relaxed">
+                <dt
+                  className={cn(
+                    "w-14 shrink-0 font-semibold",
+                    line.speaker === "החונך" ? "text-primary" : "text-foreground",
+                  )}
+                >
+                  {line.speaker}
+                </dt>
+                <dd className="text-foreground">{line.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
       </div>
     </section>
   );

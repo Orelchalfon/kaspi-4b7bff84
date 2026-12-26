@@ -1,13 +1,9 @@
-import { m } from "framer-motion";
-
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-import { fadeUp, viewportOnce } from "./motion/variants";
 
 const items = [
   {
@@ -16,7 +12,7 @@ const items = [
   },
   {
     q: 'מה אם הילד מסמן "סיימתי" אבל לא באמת סיים?',
-    a: "כל משימה צריכה אישור של ההורה לפני שהיא מזכה במטבעות. אפשר גם לדחות משימה ולבקש מהילד להשלים אותה שוב.",
+    a: "כל משימה צריכה אישור של ההורה לפני שהיא מזכה במטבעות. אפשר גם לדחות, ואז פותחים משימה חדשה כדי לנסות שוב.",
   },
   {
     q: "איך מגדירים את אחוז החיסכון?",
@@ -32,7 +28,7 @@ const items = [
   },
   {
     q: "השיחות עם החונך הקולי מוקלטות? ההורה יכול לראות מה נאמר?",
-    a: "כן. כל שיחה נשמרת כתמליל שההורה יכול לפתוח בכל עת מלוח הבקרה. לחונך יש גם כללי בטיחות קבועים: הוא לא מבקש פרטים אישיים, לא נכנס לתוכן לא הולם, ומפנה למבוגר אחראי אם הילד משתף במצוקה.",
+    a: "כן. כל שיחה נשמרת כתמליל שההורה יכול לפתוח בכל עת מלוח הבקרה. ההורה הוא גם מי שקובע את הנושא, תת-הנושא והאישיות של החונך.",
   },
   {
     q: "יש אפליקציה למובייל?",
@@ -46,25 +42,18 @@ const items = [
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-headline" className="relative py-20 md:py-28">
+    <section aria-labelledby="faq-headline" className="relative py-10 md:py-24">
       <div className="mx-auto max-w-2xl px-5 md:px-8">
-        <m.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={fadeUp}>
-          <p className="text-sm font-medium text-primary">שאלות נפוצות</p>
+        <div>
           <h2
             id="faq-headline"
-            className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+            className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
           >
             שאלות של הורים, תשובות ישירות.
           </h2>
-        </m.div>
+        </div>
 
-        <m.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeUp}
-          className="mt-10"
-        >
+        <div className="mt-6 md:mt-10">
           <Accordion type="single" collapsible className="w-full">
             {items.map((item, i) => (
               <AccordionItem
@@ -72,7 +61,9 @@ export function Faq() {
                 value={`item-${i}`}
                 className="border-b border-foreground/8 last:border-b-0"
               >
-                <AccordionTrigger className="py-5 text-base font-medium text-foreground hover:no-underline md:text-lg">
+                {/* Focus ring is scoped here, not in the shared ui/accordion, so other pages keep
+                    their current behavior. */}
+                <AccordionTrigger className="rounded-lg py-4 md:py-5 text-base font-medium text-foreground hover:no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:text-lg">
                   {item.q}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -81,7 +72,7 @@ export function Faq() {
               </AccordionItem>
             ))}
           </Accordion>
-        </m.div>
+        </div>
       </div>
     </section>
   );

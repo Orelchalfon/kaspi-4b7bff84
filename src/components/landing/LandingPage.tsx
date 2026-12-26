@@ -29,11 +29,13 @@ export function LandingPage() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <Suspense fallback={null}>
+            {/* Trust sits right under the hero: parents decide whether to trust Kasp with their
+                kids before they care how it works. */}
+            <TrustStrip />
             <HowItWorks />
             <FeatureRows />
             <AiTutor />
             <RoleSplit />
-            <TrustStrip />
             <Faq />
             <ClosingCta />
             <ScrollToHashOnReady />
