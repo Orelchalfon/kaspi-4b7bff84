@@ -10,17 +10,41 @@ interface ElevenLabsTranscriptTurn {
   message?: string | null;
 }
 
+interface ElevenLabsConversation {
+  status?: string;
+  transcript?: ElevenLabsTranscriptTurn[];
+}
+
 export interface TutorTranscriptMessage {
   role: "user" | "assistant";
   content: string;
 }
 
 /**
+ * ElevenLabs' transcript once it is final, or null while the saved one must be kept: before
+ * "done" theirs can be partial or empty, and saving it would replace the client's copy for good.
+ * Same rule as kasp-mobile/supabase/functions/tutor-transcript.
+ */
+export function finalTranscript(body: ElevenLabsConversation): TutorTranscriptMessage[] | null {
+  if (body.status !== "done") return null;
+  const transcript = (body.transcript ?? [])
+    .filter((t): t is ElevenLabsTranscriptTurn & { message: string } => !!t.message)
+    .map(
+      (t): TutorTranscriptMessage => ({
+        role: t.role === "agent" ? "assistant" : "user",
+        content: t.message,
+      }),
+    );
+  return transcript.length > 0 ? transcript : null;
+}
+
+/**
  * Returns the authoritative transcript for a tutor session, upgrading it from
  * the client's best-effort save (`transcript_source: 'client'`) to
- * ElevenLabs' own conversation record the first time anyone views it. RLS on
- * `tutor_sessions` already enforces "caller is the owning child or a
- * household parent" — no separate authorization check is needed here.
+ * ElevenLabs' own conversation record the first time anyone views it after
+ * that record is final. RLS on `tutor_sessions` already enforces "caller is
+ * the owning child or a household parent" — no separate authorization check
+ * is needed here.
  */
 export const getTutorSessionTranscript = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -60,11 +84,10 @@ export const getTutorSessionTranscript = createServerFn({ method: "POST" })
       // failing the view.
       return { transcript: (session.transcript as TutorTranscriptMessage[] | null) ?? [] };
     }
-    const body = (await res.json()) as { transcript?: ElevenLabsTranscriptTurn[] };
-
-    const transcript: TutorTranscriptMessage[] = (body.transcript ?? [])
-      .filter((t): t is ElevenLabsTranscriptTurn & { message: string } => !!t.message)
-      .map((t) => ({ role: t.role === "agent" ? "assistant" : "user", content: t.message }));
+    const transcript = finalTranscript((await res.json()) as ElevenLabsConversation);
+    if (!transcript) {
+      return { transcript: (session.transcript as TutorTranscriptMessage[] | null) ?? [] };
+    }
 
     await supabase
       .from("tutor_sessions")
