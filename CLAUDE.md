@@ -144,7 +144,7 @@ Educational quizzes serve **age-appropriate questions** chosen entirely **client
 - **Money moves** — confirm before they happen (`AlertDialog` / a confirm step), show a `Loader2` + disabled state while pending, and block double-submits.
 - **Success text** — small green text on light surfaces uses `text-success-text` (AA-safe); `text-success` is for icons/fills only (2.9:1).
 - **Charts** — categorical viz colors are the theme tokens `--viz-tasks` / `--viz-quizzes` / `--viz-gifts` (validated with the dataviz skill's palette validator; light all-pass, dark contrast-WARN relieved by visible legend values). Text never wears a series color. Example: `components/monthly-summary.tsx` on `/parent/transactions`.
-- **Tutor avatar** — `TutorAvatar` (`components/tutor-avatar.tsx`) is the tutor's only face (landing + child call screen): two Blender-rendered WebP frames, regenerated with `tools/tutor-avatar/render.py`.
+- **Tutor avatar** — `TutorAvatar` (`components/tutor-avatar.tsx`) is the tutor's only face (landing + child call screen): a Blender-rendered ball (`tools/tutor-avatar/render.py`) with CSS eyes that follow the pointer.
 - **Landing motion** — landing sections render visible from the server (no scroll reveals); the only authored motion is `ApproveDemo`, whose split math (`lib/split-reward.ts`) must match `approve_task_and_pay`.
 - **Other shared pieces** — `BalanceHero` (child balance card), `GradientBorderCard` (`ui/gradient-border-card.tsx`, landing CTA), `TransactionRow` (with optional `secondaryLabel`).
 - **Motion** — `styles.css` has a global `prefers-reduced-motion` rule (zeroes durations _and_ delays). framer-motion trees wrapped in `LazyMotion strict` must use `m.*`, not `motion.*`.

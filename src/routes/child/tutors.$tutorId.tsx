@@ -349,7 +349,7 @@ function TutorSession({
       <Card>
         <CardContent className="flex flex-col items-center gap-6 py-10">
           <div className="relative flex h-48 w-48 items-center justify-center">
-            {/* Speaking glow: the "it's talking" cue. The avatar itself only blinks. */}
+            {/* Speaking glow: the "it's talking" cue. The avatar moves the same in every state. */}
             <motion.div
               aria-hidden
               className="absolute inset-0 rounded-full bg-primary/25 blur-2xl"

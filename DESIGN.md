@@ -221,7 +221,7 @@ Soft, confident rounding from a single `--radius` of 0.75rem (12px): buttons and
 - `components/landing/ApproveDemo.tsx`: the visitor sets a savings percentage and approves a task; ten coins travel from the tray to the wallet and savings pots. The one authored motion on the landing page, so the sections around it do not animate in. Amounts come from `lib/split-reward.ts` (savings round down, like the backend). A brand-blue ring marks a coin bound for savings. Reduced motion: coins change place without travelling.
 
 ### Tutor Avatar
-- `components/tutor-avatar.tsx`: a matte Kasp Blue ball with two white pill eyes, its face held in a pocket rim echoing the Kasp mark. The same face on the landing page and the child call screen. It only blinks; speaking and thinking cues come from the glow around it. Re-render with `tools/tutor-avatar/render.py` (Blender).
+- `components/tutor-avatar.tsx`: a matte Kasp Blue ball with two white pill eyes, its face held in a pocket rim echoing the Kasp mark. The same face on the landing page and the child call screen. Its eyes slide over the ball to follow the pointer and glance around on their own without one; slow blue light drifts inside, faint rings pulse outward, and it blinks. All still under reduced motion. Speaking and thinking cues come from the glow around it. Re-render with `tools/tutor-avatar/render.py` (Blender).
 
 ### Progress
 - Directional bars use a plain-width div or `origin-right` + `scaleX` so they fill from the start edge in RTL.
