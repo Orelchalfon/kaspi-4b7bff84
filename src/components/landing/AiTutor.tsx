@@ -20,7 +20,7 @@ export function AiTutor() {
     <section
       id="ai-tutor"
       aria-labelledby="ai-tutor-headline"
-      className="scroll-mt-20 py-12 md:py-24"
+      className="scroll-mt-20 py-10 md:py-24"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-8">
         <div>

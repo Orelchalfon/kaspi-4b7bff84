@@ -6,7 +6,7 @@ import { CoinMark } from "./CoinMark";
 /** The same task at the same moment, seen from both sides. */
 export function RoleSplit() {
   return (
-    <section aria-labelledby="role-headline" className="bg-muted py-12 md:py-24">
+    <section aria-labelledby="role-headline" className="bg-muted py-10 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">
           <h2
@@ -15,7 +15,7 @@ export function RoleSplit() {
           >
             מה רואה כל אחד.
           </h2>
-          <p className="mt-4 text-base text-muted-foreground md:text-lg">
+          <p className="mt-4 text-base text-secondary-foreground md:text-lg">
             שני מסכים, שני תפקידים. ההורה רואה את כל הבית, והילד רואה רק את עצמו.
           </p>
         </div>
@@ -27,12 +27,12 @@ export function RoleSplit() {
           >
             <p className="text-sm font-medium text-muted-foreground">מחכה לאישור שלך</p>
             <TaskLine title="לקרוא 20 דקות" detail="נועם" />
-            <div className="mt-5 flex gap-2 text-sm font-semibold">
-              <span className="flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground">
+            <div className="mt-5 flex h-9 items-center gap-4 text-sm font-semibold">
+              <span className="flex h-9 items-center gap-1.5 rounded-md bg-accent px-3 text-accent-foreground">
                 <Check className="size-4" />
                 אשר
               </span>
-              <span className="flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-border text-foreground">
+              <span className="flex items-center gap-1.5 text-muted-foreground">
                 <X className="size-4" />
                 דחה
               </span>
@@ -45,7 +45,7 @@ export function RoleSplit() {
           >
             <p className="text-sm font-medium text-muted-foreground">המשימות שלי</p>
             <TaskLine title="לקרוא 20 דקות" detail="סיימתי!" />
-            <p className="mt-5 flex h-11 items-center justify-center gap-2 rounded-md bg-accent text-sm font-semibold text-accent-foreground">
+            <p className="mt-5 flex h-9 w-fit items-center gap-1.5 rounded-md bg-accent px-3 text-sm font-semibold text-accent-foreground">
               <Hourglass className="size-4" />
               נשלח, מחכה לאישור
             </p>
@@ -60,7 +60,7 @@ function Role({ title, body, children }: { title: string; body: string; children
   return (
     <article className="flex flex-col">
       <h3 className="text-2xl font-semibold text-foreground">{title}</h3>
-      <p className="mt-2 max-w-md text-base leading-relaxed text-muted-foreground">{body}</p>
+      <p className="mt-2 max-w-md text-base leading-relaxed text-secondary-foreground">{body}</p>
       <div className="mt-4 md:mt-auto md:pt-6">
         <div aria-hidden className="rounded-2xl border border-border bg-card p-5 shadow-sm md:p-6">
           {children}

@@ -20,7 +20,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-headline"
-      className="scroll-mt-20 py-12 md:py-24"
+      className="scroll-mt-20 py-10 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="max-w-2xl">

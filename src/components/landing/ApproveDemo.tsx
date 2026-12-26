@@ -242,9 +242,12 @@ function Pot({
         </span>
       </p>
       {/* Each slot previews its coin until that coin lands. Two rows are always reserved. */}
-      <div aria-hidden className="mt-3 grid h-12 grid-cols-[repeat(5,min-content)] gap-1">
+      <div
+        aria-hidden
+        className="mt-3 grid h-12 content-start sm:h-16 grid-cols-[repeat(5,min-content)] gap-1"
+      >
         {coins.map((i) => (
-          <span key={i} className="relative size-5">
+          <span key={i} className="relative size-5 sm:size-7">
             {(!approved || i >= landed) && (
               <span
                 className={cn(
@@ -253,7 +256,7 @@ function Pot({
                 )}
               />
             )}
-            {approved && <Coin id={i} saved={saved} className="size-5" />}
+            {approved && <Coin id={i} saved={saved} className="size-5 sm:size-7" />}
           </span>
         ))}
       </div>

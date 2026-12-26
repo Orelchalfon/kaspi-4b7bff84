@@ -15,12 +15,12 @@ const WALLET_GAIN = 9;
 const FINAL_BALANCE = BASE_BALANCE + WALLET_GAIN;
 
 /**
- * Drives the looping in-app demo: idle → task completes → (toast + balance bump) →
- * hold → reset → repeat. Only loops while `run` is true (in view, motion allowed).
+ * Drives the in-app demo: idle → task completes → (toast + balance bump), then rests there.
+ * Plays once each time `run` turns true (in view, motion allowed), never on a loop.
  * When paused with `staticDone` it settles on the completed state for a readable
  * reduced-motion baseline.
  */
-function useDemoLoop(run: boolean, staticDone: boolean): boolean {
+function useDemoPlay(run: boolean, staticDone: boolean): boolean {
   const [done, setDone] = useState(staticDone);
 
   useEffect(() => {
@@ -28,22 +28,16 @@ function useDemoLoop(run: boolean, staticDone: boolean): boolean {
       if (staticDone) setDone(true);
       return;
     }
-    let timers: ReturnType<typeof setTimeout>[] = [];
-    const cycle = () => {
-      setDone(false);
-      const complete = setTimeout(() => setDone(true), 1200);
-      const restart = setTimeout(cycle, 4200);
-      timers = [complete, restart];
-    };
-    cycle();
-    return () => timers.forEach((t) => clearTimeout(t));
+    setDone(false);
+    const complete = setTimeout(() => setDone(true), 1200);
+    return () => clearTimeout(complete);
   }, [run, staticDone]);
 
   return done;
 }
 
 /**
- * True after the visitor first scrolls, taps, or presses a key. The demo loop waits for this
+ * True after the visitor first scrolls, taps, or presses a key. The demo waits for this
  * so the hero settles into one static frame for first paint: a page that keeps repainting
  * forever never "finishes" for Speed Index, and mid-fade colors read as contrast failures.
  */
@@ -60,7 +54,7 @@ function useFirstInteraction(): boolean {
   return engaged;
 }
 
-/** False while the tab is in the background, so the loop doesn't burn CPU nobody sees. */
+/** False while the tab is in the background, so the demo doesn't play to nobody. */
 function usePageVisible(): boolean {
   const [visible, setVisible] = useState(true);
 
@@ -109,7 +103,7 @@ export function Hero() {
             </m.div>
             <a
               href="#how-it-works"
-              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl px-4 text-base font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:text-primary"
+              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl px-4 text-base font-medium text-foreground transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               איך זה עובד
               <ArrowDown className="h-4 w-4" aria-hidden />
@@ -142,7 +136,7 @@ function HeroDevice() {
   // Until the first interaction the device shows the completed state, same as reduced motion.
   const isStatic = reduceMotion || !engaged;
   const run = !isStatic && inView && pageVisible;
-  const done = useDemoLoop(run, isStatic);
+  const done = useDemoPlay(run, isStatic);
   const balance = useCountUp(done ? FINAL_BALANCE : BASE_BALANCE, {
     play: run && done,
     from: BASE_BALANCE,

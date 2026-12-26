@@ -42,7 +42,7 @@ const items = [
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-headline" className="relative py-12 md:py-24">
+    <section aria-labelledby="faq-headline" className="relative py-10 md:py-24">
       <div className="mx-auto max-w-2xl px-5 md:px-8">
         <div>
           <h2
@@ -53,7 +53,7 @@ export function Faq() {
           </h2>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-6 md:mt-10">
           <Accordion type="single" collapsible className="w-full">
             {items.map((item, i) => (
               <AccordionItem
@@ -63,7 +63,7 @@ export function Faq() {
               >
                 {/* Focus ring is scoped here, not in the shared ui/accordion, so other pages keep
                     their current behavior. */}
-                <AccordionTrigger className="rounded-lg py-5 text-base font-medium text-foreground hover:no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:text-lg">
+                <AccordionTrigger className="rounded-lg py-4 md:py-5 text-base font-medium text-foreground hover:no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:text-lg">
                   {item.q}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground md:text-base">

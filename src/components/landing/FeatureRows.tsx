@@ -6,7 +6,7 @@ import { Signed } from "./Signed";
 
 export function FeatureRows() {
   return (
-    <section className="py-12 md:py-24">
+    <section className="py-10 md:py-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-14 px-5 md:gap-28 md:px-8">
         <Goals />
         <Quiz />
@@ -19,7 +19,7 @@ export function FeatureRows() {
 function Goals() {
   return (
     <div id="goals" className="scroll-mt-28">
-      <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-16">
+      <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-16">
         <h2 className="text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl">
           מטרה לכל ילד, בקצב שלו.
         </h2>
