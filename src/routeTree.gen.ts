@@ -38,7 +38,7 @@ import { Route as ParentChildrenNewRouteImport } from './routes/parent/children.
 import { Route as ChildTutorsTutorIdRouteImport } from './routes/child/tutors.$tutorId'
 import { Route as ChildTasksTaskIdRouteImport } from './routes/child/tasks.$taskId'
 import { Route as ChildEducateSubjectRouteImport } from './routes/child/educate.$subject'
-import { Route as ParentTutorsTutorIdSessionsSessionIdRouteImport } from './routes/parent/tutors.$tutorId.sessions.$sessionId'
+import { Route as ParentTutorsTutorIdSessionsSessionIdRouteImport } from './routes/parent/tutors.$tutorId_.sessions.$sessionId'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -186,9 +186,9 @@ const ChildEducateSubjectRoute = ChildEducateSubjectRouteImport.update({
 } as any)
 const ParentTutorsTutorIdSessionsSessionIdRoute =
   ParentTutorsTutorIdSessionsSessionIdRouteImport.update({
-    id: '/sessions/$sessionId',
-    path: '/sessions/$sessionId',
-    getParentRoute: () => ParentTutorsTutorIdRoute,
+    id: '/tutors/$tutorId_/sessions/$sessionId',
+    path: '/tutors/$tutorId/sessions/$sessionId',
+    getParentRoute: () => ParentRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -214,7 +214,7 @@ export interface FileRoutesByFullPath {
   '/parent/children/new': typeof ParentChildrenNewRoute
   '/parent/tasks/$taskId': typeof ParentTasksTaskIdRoute
   '/parent/tasks/new': typeof ParentTasksNewRoute
-  '/parent/tutors/$tutorId': typeof ParentTutorsTutorIdRouteWithChildren
+  '/parent/tutors/$tutorId': typeof ParentTutorsTutorIdRoute
   '/parent/tutors/new': typeof ParentTutorsNewRoute
   '/child/educate/': typeof ChildEducateIndexRoute
   '/child/tutors/': typeof ChildTutorsIndexRoute
@@ -243,7 +243,7 @@ export interface FileRoutesByTo {
   '/parent/children/new': typeof ParentChildrenNewRoute
   '/parent/tasks/$taskId': typeof ParentTasksTaskIdRoute
   '/parent/tasks/new': typeof ParentTasksNewRoute
-  '/parent/tutors/$tutorId': typeof ParentTutorsTutorIdRouteWithChildren
+  '/parent/tutors/$tutorId': typeof ParentTutorsTutorIdRoute
   '/parent/tutors/new': typeof ParentTutorsNewRoute
   '/child/educate': typeof ChildEducateIndexRoute
   '/child/tutors': typeof ChildTutorsIndexRoute
@@ -276,13 +276,13 @@ export interface FileRoutesById {
   '/parent/children/new': typeof ParentChildrenNewRoute
   '/parent/tasks/$taskId': typeof ParentTasksTaskIdRoute
   '/parent/tasks/new': typeof ParentTasksNewRoute
-  '/parent/tutors/$tutorId': typeof ParentTutorsTutorIdRouteWithChildren
+  '/parent/tutors/$tutorId': typeof ParentTutorsTutorIdRoute
   '/parent/tutors/new': typeof ParentTutorsNewRoute
   '/child/educate/': typeof ChildEducateIndexRoute
   '/child/tutors/': typeof ChildTutorsIndexRoute
   '/parent/children/': typeof ParentChildrenIndexRoute
   '/parent/tutors/': typeof ParentTutorsIndexRoute
-  '/parent/tutors/$tutorId/sessions/$sessionId': typeof ParentTutorsTutorIdSessionsSessionIdRoute
+  '/parent/tutors/$tutorId_/sessions/$sessionId': typeof ParentTutorsTutorIdSessionsSessionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -376,7 +376,7 @@ export interface FileRouteTypes {
     | '/child/tutors/'
     | '/parent/children/'
     | '/parent/tutors/'
-    | '/parent/tutors/$tutorId/sessions/$sessionId'
+    | '/parent/tutors/$tutorId_/sessions/$sessionId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -595,12 +595,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChildEducateSubjectRouteImport
       parentRoute: typeof ChildEducateRoute
     }
-    '/parent/tutors/$tutorId/sessions/$sessionId': {
-      id: '/parent/tutors/$tutorId/sessions/$sessionId'
-      path: '/sessions/$sessionId'
+    '/parent/tutors/$tutorId_/sessions/$sessionId': {
+      id: '/parent/tutors/$tutorId_/sessions/$sessionId'
+      path: '/tutors/$tutorId/sessions/$sessionId'
       fullPath: '/parent/tutors/$tutorId/sessions/$sessionId'
       preLoaderRoute: typeof ParentTutorsTutorIdSessionsSessionIdRouteImport
-      parentRoute: typeof ParentTutorsTutorIdRoute
+      parentRoute: typeof ParentRoute
     }
   }
 }
@@ -667,27 +667,16 @@ const ParentChildrenRouteWithChildren = ParentChildrenRoute._addFileChildren(
   ParentChildrenRouteChildren,
 )
 
-interface ParentTutorsTutorIdRouteChildren {
-  ParentTutorsTutorIdSessionsSessionIdRoute: typeof ParentTutorsTutorIdSessionsSessionIdRoute
-}
-
-const ParentTutorsTutorIdRouteChildren: ParentTutorsTutorIdRouteChildren = {
-  ParentTutorsTutorIdSessionsSessionIdRoute:
-    ParentTutorsTutorIdSessionsSessionIdRoute,
-}
-
-const ParentTutorsTutorIdRouteWithChildren =
-  ParentTutorsTutorIdRoute._addFileChildren(ParentTutorsTutorIdRouteChildren)
-
 interface ParentRouteChildren {
   ParentChildrenRoute: typeof ParentChildrenRouteWithChildren
   ParentDashboardRoute: typeof ParentDashboardRoute
   ParentTransactionsRoute: typeof ParentTransactionsRoute
   ParentTasksTaskIdRoute: typeof ParentTasksTaskIdRoute
   ParentTasksNewRoute: typeof ParentTasksNewRoute
-  ParentTutorsTutorIdRoute: typeof ParentTutorsTutorIdRouteWithChildren
+  ParentTutorsTutorIdRoute: typeof ParentTutorsTutorIdRoute
   ParentTutorsNewRoute: typeof ParentTutorsNewRoute
   ParentTutorsIndexRoute: typeof ParentTutorsIndexRoute
+  ParentTutorsTutorIdSessionsSessionIdRoute: typeof ParentTutorsTutorIdSessionsSessionIdRoute
 }
 
 const ParentRouteChildren: ParentRouteChildren = {
@@ -696,9 +685,11 @@ const ParentRouteChildren: ParentRouteChildren = {
   ParentTransactionsRoute: ParentTransactionsRoute,
   ParentTasksTaskIdRoute: ParentTasksTaskIdRoute,
   ParentTasksNewRoute: ParentTasksNewRoute,
-  ParentTutorsTutorIdRoute: ParentTutorsTutorIdRouteWithChildren,
+  ParentTutorsTutorIdRoute: ParentTutorsTutorIdRoute,
   ParentTutorsNewRoute: ParentTutorsNewRoute,
   ParentTutorsIndexRoute: ParentTutorsIndexRoute,
+  ParentTutorsTutorIdSessionsSessionIdRoute:
+    ParentTutorsTutorIdSessionsSessionIdRoute,
 }
 
 const ParentRouteWithChildren =
