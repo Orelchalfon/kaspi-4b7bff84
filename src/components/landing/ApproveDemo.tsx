@@ -11,6 +11,8 @@ import { Signed } from "./Signed";
 const REWARD = 10;
 const COINS = Array.from({ length: REWARD }, (_, i) => i);
 const COIN_STAGGER_MS = 45;
+// With this ease-out a coin looks seated well before its 520ms run ends; count it then.
+const COIN_LANDS_MS = 300;
 
 /**
  * The visitor plays the parent: pick a savings percentage, approve, and the ten coins divide
@@ -60,7 +62,7 @@ export function ApproveDemo() {
       const dx = start.left + start.width / 2 - (end.left + end.width / 2);
       const dy = start.top + start.height / 2 - (end.top + end.height / 2);
       const scale = start.width / end.width;
-      const travel = el.animate(
+      return el.animate(
         [
           { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
           {
@@ -76,10 +78,14 @@ export function ApproveDemo() {
           fill: "backwards",
         },
       );
-      travel.onfinish = () => setLanded((n) => n + 1);
-      return travel;
     });
-    return () => travels.forEach((t) => t.cancel());
+    const ticks = COINS.map((i) =>
+      window.setTimeout(() => setLanded(i + 1), i * COIN_STAGGER_MS + COIN_LANDS_MS),
+    );
+    return () => {
+      travels.forEach((t) => t.cancel());
+      ticks.forEach((t) => window.clearTimeout(t));
+    };
   }, [approved]);
 
   return (
@@ -94,7 +100,7 @@ export function ApproveDemo() {
         <div>
           <p className="text-lg font-semibold text-foreground md:text-xl">לסדר את חדר השינה</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {approved ? "אושרה. המטבעות חולקו." : 'נועם סימן "סיימתי!" ומחכה לאישור שלכם'}
+            {approved ? "אושרה. המטבעות חולקו." : 'נועם סימן "סיימתי!"'}
           </p>
         </div>
         <p className="shrink-0 text-sm font-semibold text-foreground">
@@ -107,7 +113,7 @@ export function ApproveDemo() {
         className="mt-5 flex h-14 items-center justify-center gap-1 rounded-2xl bg-muted px-3 sm:gap-2"
       >
         {approved ? (
-          <Check className="size-6 animate-in fill-mode-both text-success delay-700 duration-300 fade-in" />
+          <Check className="size-6 animate-in fill-mode-both text-success delay-700 duration-300 fade-in motion-reduce:delay-0" />
         ) : (
           COINS.map((i) => (
             <Coin key={i} id={i} saved={i >= split.wallet} className="size-5 sm:size-7" />
@@ -144,6 +150,7 @@ export function ApproveDemo() {
           total={totals.wallet - walletInAir}
           share={split.wallet}
           approved={approved}
+          landed={landed}
           coins={COINS.slice(0, split.wallet)}
         />
         <Pot
@@ -152,6 +159,7 @@ export function ApproveDemo() {
           total={totals.savings - savingsInAir}
           share={split.savings}
           approved={approved}
+          landed={landed}
           coins={COINS.slice(split.wallet)}
           saved
         />
@@ -181,7 +189,7 @@ function Coin({ id, saved, className }: { id: number; saved: boolean; className:
     <span
       data-coin={id}
       className={cn(
-        "relative z-10 size-fit rounded-full ring-2 transition-shadow duration-200",
+        "relative z-10 block size-fit rounded-full ring-2 transition-shadow duration-200",
         saved ? "ring-primary" : "ring-transparent",
       )}
     >
@@ -196,6 +204,7 @@ function Pot({
   total,
   share,
   approved,
+  landed,
   coins,
   saved = false,
 }: {
@@ -204,6 +213,7 @@ function Pot({
   total: number;
   share: number;
   approved: boolean;
+  landed: number;
   coins: number[];
   saved?: boolean;
 }) {
@@ -231,21 +241,21 @@ function Pot({
           <Signed>+{share}</Signed>
         </span>
       </p>
-      {/* Empty slots preview the split until the coins land. Two rows are always reserved. */}
+      {/* Each slot previews its coin until that coin lands. Two rows are always reserved. */}
       <div aria-hidden className="mt-3 grid h-12 grid-cols-[repeat(5,min-content)] gap-1">
-        {coins.map((i) =>
-          approved ? (
-            <Coin key={i} id={i} saved={saved} className="size-5" />
-          ) : (
-            <span
-              key={i}
-              className={cn(
-                "size-5 rounded-full border border-dashed",
-                saved ? "border-primary" : "border-muted-foreground/50",
-              )}
-            />
-          ),
-        )}
+        {coins.map((i) => (
+          <span key={i} className="relative size-5">
+            {(!approved || i >= landed) && (
+              <span
+                className={cn(
+                  "absolute inset-0 rounded-full border border-dashed",
+                  saved ? "border-primary" : "border-muted-foreground/50",
+                )}
+              />
+            )}
+            {approved && <Coin id={i} saved={saved} className="size-5" />}
+          </span>
+        ))}
       </div>
     </div>
   );
